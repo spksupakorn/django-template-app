@@ -1,0 +1,5 @@
+-r base.txt
+gunicorn==23.0.*
+whitenoise==6.7.*
+django-storages==1.14.*
+google-cloud-storage==2.18.*
