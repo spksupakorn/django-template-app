@@ -5,8 +5,9 @@
 #   runtime  -> non-root app image served by gunicorn (production)
 #   dev      -> runtime + dev deps (pytest, ruff, factory-boy) for testing
 #
-# Build the dev image with:  docker compose build   (override targets `dev`)
-# Build prod only:           docker compose -f docker-compose.yml build
+# Build the dev image with:  docker compose build   (override targets dev)
+# Build prod-like image:     docker compose -f docker-compose.yml build
+# Build runtime explicitly:   docker build --target runtime -f docker/Dockerfile .
 
 ARG PYTHON_VERSION=3.12-slim
 

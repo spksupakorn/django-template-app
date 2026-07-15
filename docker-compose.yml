@@ -16,6 +16,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
+      target: runtime
     env_file: .env
     environment:
       DATABASE_URL: postgres://postgres:postgres@db:5432/django_scaffold

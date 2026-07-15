@@ -11,26 +11,28 @@ Copy this directory, rename, and start building domain apps.
 
 ## Table of Contents
 
-1. [Tech Stack](#tech-stack)
-2. [Project Structure](#project-structure)
-3. [Architecture](#architecture)
-4. [The Response Envelope](#the-response-envelope)
-5. [Errors & `AppError`](#errors--apperror)
-6. [Authentication (JWT)](#authentication-jwt)
-7. [Authorization (RBAC)](#authorization-rbac)
-8. [Validation](#validation)
-9. [Settings & Environment](#settings--environment)
-10. [Database](#database)
-11. [Static & Media Storage](#static--media-storage)
-12. [Swagger / OpenAPI](#swagger--openapi)
-13. [HTML Layer](#html-layer)
-14. [Running Locally (Docker)](#running-locally-docker)
-15. [Testing & Linting](#testing--linting)
-16. [Production Docker](#production-docker)
-17. [Cloud Run / Cloud SQL / GCS](#cloud-run--cloud-sql--gcs)
-18. [Reuse Workflow (start a new project)](#reuse-workflow-start-a-new-project)
-19. [Adding a New Domain App](#adding-a-new-domain-app)
-20. [Gotchas & Non-Obvious Details](#gotchas--non-obvious-details)
+- [Django Scaffold — Reusable MVT + API Template](#django-scaffold--reusable-mvt--api-template)
+  - [Table of Contents](#table-of-contents)
+  - [Tech Stack](#tech-stack)
+  - [Project Structure](#project-structure)
+  - [Architecture](#architecture)
+  - [The Response Envelope](#the-response-envelope)
+  - [Errors \& `AppError`](#errors--apperror)
+  - [Authentication (JWT)](#authentication-jwt)
+  - [Authorization (RBAC)](#authorization-rbac)
+  - [Validation](#validation)
+  - [Settings \& Environment](#settings--environment)
+  - [Database](#database)
+  - [Static \& Media Storage](#static--media-storage)
+  - [Swagger / OpenAPI](#swagger--openapi)
+  - [HTML Layer](#html-layer)
+  - [Running Locally (Docker)](#running-locally-docker)
+  - [Testing \& Linting](#testing--linting)
+  - [Production Docker](#production-docker)
+  - [Cloud Run / Cloud SQL / GCS](#cloud-run--cloud-sql--gcs)
+  - [Reuse Workflow (start a new project)](#reuse-workflow-start-a-new-project)
+  - [Adding a New Domain App](#adding-a-new-domain-app)
+  - [Gotchas \& Non-Obvious Details](#gotchas--non-obvious-details)
 
 ---
 
@@ -376,7 +378,12 @@ builds the `dev` target, `runserver`, dev settings, mounts `.` at `/app`.
 
 The same code runs locally and on Cloud Run via env switches:
 
-1. **Build & push** the `runtime` image to Artifact Registry.
+1. **Build & push** the `runtime` image to Artifact Registry:
+   ```bash
+   docker build --target runtime -f docker/Dockerfile \
+     -t <REGION>-docker.pkg.dev/<PROJECT>/<REPO>/<IMAGE>:<TAG> .
+   docker push <REGION>-docker.pkg.dev/<PROJECT>/<REPO>/<IMAGE>:<TAG>
+   ```
 2. **Deploy** to Cloud Run with:
    - `DJANGO_SETTINGS_MODULE=config.settings.prod`
    - `USE_CLOUD_SQL=True`, `INSTANCE_CONNECTION_NAME=project:region:instance`,
